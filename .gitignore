@@ -1,0 +1,25 @@
+# Python 虛擬環境
+.venv/
+venv/
+
+# Python 暫存檔
+__pycache__/
+*.py[cod]
+
+# 日誌檔案
+logs/
+*.log
+
+# 環境變數與機密資訊
+.env
+.env.*
+
+# PyCharm 個人設定
+.idea/
+
+# 資料庫檔案與備份
+*.bak
+*.mdf
+*.ldf
+*.db
+*.sqlite3
