@@ -1,6 +1,6 @@
 import pyodbc
 
-import logging
+from logs import logger
 
 def rollback_transaction(conn):
     conn.rollback()
@@ -24,7 +24,7 @@ def add_customer(conn, cursor,  name, phone, computermodel, problem):
         customerID = result[0]
 
         conn.commit()
-        logging.info(f"新增維修紀錄成功, customerID = {customerID}")
+        logger.info(f"新增維修紀錄成功, customerID = {customerID}")
         print("維修紀錄新增成功")
 
     except Exception:
@@ -48,9 +48,9 @@ def search_customer(conn, cursor, search_name):
     rows = cursor.fetchall()
 
     if not rows:
-        logging.info(f"客戶，姓名 = {search_name}，查無資料")
+        logger.info(f"客戶，姓名 = {search_name}，查無資料")
     else:
-        logging.info(f"search_name = {search_name},len(rows) = {len(rows)}筆")
+        logger.info(f"search_name = {search_name},len(rows) = {len(rows)}筆")
 
     return rows
 
@@ -104,7 +104,7 @@ def update_customer(conn, cursor,column, new_value,  customerID):
 
         conn.commit()
         print("修改成功")
-        logging.info(f"修改紀錄成功, customerID = {customerID}")
+        logger.info(f"修改紀錄成功, customerID = {customerID}")
 
     except Exception:
         rollback_transaction(conn)
@@ -198,7 +198,7 @@ def delete_customer(conn, cursor):
 
             conn.commit()
             print("刪除成功！")
-            logging.info(f"刪除紀錄成功, customerID = {customerID}")
+            logger.info(f"刪除紀錄成功, customerID = {customerID}")
 
         elif confirm == "2":
             print("已取消刪除")
