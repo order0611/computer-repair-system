@@ -18,3 +18,4 @@ def create_connection():
 
     except Exception:
         conn.close()
+        raise

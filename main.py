@@ -77,10 +77,9 @@ try:
         else:
             print("無效的選項，請重新輸入")
 
-except pyodbc.Error as e:
-    logging.exception("SQL Server 資料庫操作發生錯誤")
-    print("SQL Server 發生錯誤....")
-    print(e)
+except pyodbc.Error:
+    logger.exception("SQL Server 資料庫操作發生錯誤")
+    print("資料庫操作失敗，請聯絡系統管理員")
 
 finally:
     if cursor is not None:
@@ -88,10 +87,7 @@ finally:
 
     if conn is not None:
         conn.close()
-
-
-
-    print("SQL Server連線已關閉")
+        print("SQL Server連線已關閉")
 
 
 

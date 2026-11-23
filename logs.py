@@ -9,7 +9,7 @@ file_handler = logging.FileHandler(
     "logs/app.log",
     encoding="utf-8"
 )
-file_handler.setLevel(logging.INFO) #最低log等級
+file_handler.setLevel(logging.INFO) #設定檔案紀錄的最低等級
 
 formatter = logging.Formatter(
     "%(asctime)s - %(name)s - %(levelname)s - %(message)s",

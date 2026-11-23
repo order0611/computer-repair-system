@@ -180,8 +180,10 @@ def delete_customer(conn, cursor):
 
     if customers is None:
         print("查無此客戶資料")
+        logger.info(f"找不到顧客編號 = {customerID}")
+        return
 
-    else:
+    try:
         print("找到客戶：", customers[1])
 
         confirm = input("確定要刪除嗎？1. 確定 2. 取消：")
@@ -198,11 +200,17 @@ def delete_customer(conn, cursor):
 
             conn.commit()
             print("刪除成功！")
-            logger.info(f"刪除紀錄成功, customerID = {customerID}")
+            logger.info(f"使用者刪除成功, customerID = {customerID}")
 
         elif confirm == "2":
             print("已取消刪除")
+            logger.info(f"使用者取消刪除, customerID = {customerID}")
 
         else:
             print("無效的選項")
+
+    except Exception:
+        rollback_transaction(conn)
+        raise
+
 
