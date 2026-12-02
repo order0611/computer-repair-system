@@ -23,3 +23,15 @@ logs/
 *.ldf
 *.db
 *.sqlite3
+
+# Coverage 測試報告
+.coverage
+.coverage.*
+htmlcov/
+
+# 測試暫存檔
+.pytest_cache/
+.tox/
+
+# VS Code 個人設定
+.vscode/

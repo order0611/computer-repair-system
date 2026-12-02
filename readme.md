@@ -4,7 +4,7 @@
 
 本專案主要用於練習 Python、SQL Server 資料庫整合、例外處理、Logging 與 Git 版本控制。
 
-# 系統功能
+## 系統功能
 
 - 新增維修紀錄：輸入客戶姓名、電話、電腦型號與故障問題。
 - 查詢維修紀錄：依照客戶姓名搜尋維修資料。
@@ -14,25 +14,49 @@
 - Logging 紀錄：記錄系統執行資訊與資料庫操作結果。
 - 例外處理：處理資料庫操作錯誤，並在適當時機回滾交易。
 
-# 使用技術
+## 使用技術
 
 - Python
 - SQL Server
 - pyodbc
 - Logging
-- Github
+- GitHub
+## 測試成果
+- 使用 unittest 撰寫單元測試。
+- 完成 35 個測試案例，全部通過。
+- calculator.py、customers.py、logs.py 核心程式碼覆蓋率達 100%。
+- 整體測試覆蓋率 99%。
+- 使用 Mock 模擬資料庫操作，測試成功與失敗情境。
+- 實際連接 SQL Server，驗證新增、查詢、修改與刪除功能。
+
+## 專案架構
+
+computer_Repair_system/
+│
+├── main.py                 # 程式主選單與流程控制
+├── customers.py            # 客戶資料 CRUD 功能
+├── database.py             # 資料庫連線
+├── database_setup.sql      # 資料庫與資料表建立腳本
+├── logs.py                 # Logging 設定
+├── calculator.py           # 測試用計算與判斷功能
+│
+├── test_calculator.py      # 計算功能單元測試
+├── test_customers.py       # 客戶功能單元測試
+│
+├── logs/                   # 程式執行後自動產生
+│   └── app.log             # 系統執行紀錄
+│
+├── .gitignore              # Git 忽略檔案設定
+└── readme.md               # 專案說明文件
 
 ## 環境需求
 
--Windows10/11
--Python3.15.2
+- Windows 10/11
+- Python 3.15.2
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
 - ODBC Driver 18 for SQL Server
 - Python 套件：pyodbc
-
-# 執行方式
-
 
 ## 安裝與執行方式
 
@@ -65,12 +89,30 @@ python -m venv .venv
 ```bash
 pip install pyodbc
 ```
+### 4. 建立資料庫
 
-### 4. 執行程式
+使用 SQL Server Management Studio 開啟 `database_setup.sql`，
+執行腳本以建立 ComputerRepair 資料庫與 Customers 資料表。
+
+### 5. 執行程式
+
 
 ```bash
 python main.py
 ```
+## 資料庫連線設定
+
+本專案使用 pyodbc 連接 Microsoft SQL Server。
+
+連線環境：
+- ODBC Driver 18 for SQL Server
+- Server：localhost,1433
+- Database：ComputerRepair
+- 驗證方式：Windows Authentication
+- Encrypt：yes
+- TrustServerCertificate：yes
+
+請依照自己的 SQL Server 環境修改 database.py 中的連線設定。
 
 
 ## 資料庫結構

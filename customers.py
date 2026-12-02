@@ -35,24 +35,26 @@ def show_customer(row):
     print("----------------------")
     print("顧客編號", row[0])
     print("顧客姓名：", row[1])
-    print("電話：", row[2])
+    print("電話：", row[2] or "")
     print("電腦型號：", row[3])
     print("故障問題：", row[4])
     print("建立時間：", row[5])
 
 def search_customer(conn, cursor, search_name):
     print("=====查詢維修紀錄=====")
+    try:
+        cursor.execute("SELECT * FROM Customers WHERE CustomerName = ?", (search_name,))
 
-    cursor.execute("SELECT * FROM Customers WHERE CustomerName = ?", (search_name,))
+        rows = cursor.fetchall()
 
-    rows = cursor.fetchall()
-
-    if not rows:
-        logger.info(f"客戶，姓名 = {search_name}，查無資料")
-    else:
-        logger.info(f"search_name = {search_name},len(rows) = {len(rows)}筆")
-
-    return rows
+        if not rows:
+            logger.info(f"客戶，姓名 = {search_name}，查無資料")
+        else:
+            logger.info(f"search_name = {search_name},len(rows) = {len(rows)}筆")
+        return rows
+    except Exception:
+        logger.exception(f"搜尋失敗，搜尋名稱: {search_name}")
+        raise
 
 def show_all_customers(conn, cursor):
     print("======全部紀錄======")
@@ -79,6 +81,7 @@ def get_customer_id():
 
         except ValueError:
             print("請輸入正確編號")
+
 #修改欄位
 def update_customer(conn, cursor,column, new_value,  customerID):
 

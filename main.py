@@ -6,14 +6,15 @@ import pyodbc
 
 from logs import logger
 
+
 logger.info("computerRepair start")
 
 
 #函式
 def say_hello():
     print("=====電腦維修管理系統=====")
-
-say_hello()
+if __name__ == "__main__":
+    say_hello()
 
 #SQL連線
 
