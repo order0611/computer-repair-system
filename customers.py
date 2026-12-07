@@ -1,6 +1,7 @@
 import pyodbc
 
 from logs import logger
+from models import CustomerRecord
 
 def rollback_transaction(conn):
     conn.rollback()
@@ -31,14 +32,24 @@ def add_customer(conn, cursor,  name, phone, computermodel, problem):
         rollback_transaction(conn)
         raise
 
+def _row_to_customer_record(row):
+    return CustomerRecord(
+        row[0],
+        row[1],
+        row[2],
+        row[3],
+        row[4],
+        row[5],
+)
 def show_customer(row):
+    record = _row_to_customer_record(row)
     print("----------------------")
-    print("顧客編號", row[0])
-    print("顧客姓名：", row[1])
-    print("電話：", row[2] or "")
-    print("電腦型號：", row[3])
-    print("故障問題：", row[4])
-    print("建立時間：", row[5])
+    print("顧客編號", record.customerid)
+    print("顧客姓名：", record.name)
+    print("電話：", record.phone or "")
+    print("電腦型號：", record.computermodel)
+    print("故障問題：", record.problem)
+    print("建立時間：", record.created_at)
 
 def search_customer(conn, cursor, search_name):
     print("=====查詢維修紀錄=====")
@@ -113,23 +124,26 @@ def update_customer(conn, cursor,column, new_value,  customerID):
         rollback_transaction(conn)
         raise
 
+def find_customer_by_id(cursor, customer_id):
+    cursor.execute(
+        "SELECT * FROM Customers WHERE CustomerID = ?",
+        (customer_id,)
+    )
+    return cursor.fetchone()
+
 def edit_customer(conn, cursor):
     print("======修改維修紀錄======")
 
     customerID = get_customer_id()
+    customer = find_customer_by_id(cursor,customerID)
 
-    cursor.execute(
-        "SELECT * FROM Customers WHERE CustomerID = ?",
-        (customerID,)
-    )
 
-    customers = cursor.fetchone()
 
-    if customers is None:
+    if customer is None:
         print("未找到此客戶")
 
     else:
-        print("找到客戶：", customers[1])
+        print("找到客戶：", customer[1])
 
         while True:
             print("=====請選擇修改項目=====")
@@ -172,22 +186,18 @@ def delete_customer(conn, cursor):
     print("=====刪除維修紀錄=====")
 
     customerID = get_customer_id()
-
-    cursor.execute(
-        "SELECT * FROM Customers WHERE CustomerID = ?",
-        (customerID,)
-    )
-
-    customers = cursor.fetchone()
+    customer = find_customer_by_id(cursor,customerID)
 
 
-    if customers is None:
+
+
+    if customer is None:
         print("查無此客戶資料")
         logger.info(f"找不到顧客編號 = {customerID}")
         return
 
     try:
-        print("找到客戶：", customers[1])
+        print("找到客戶：", customer[1])
 
         confirm = input("確定要刪除嗎？1. 確定 2. 取消：")
 

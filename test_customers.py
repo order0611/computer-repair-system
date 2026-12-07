@@ -290,6 +290,21 @@ class TestCustomers(unittest.TestCase):
             self.assertEqual(mock_print.call_args_list[5][0][1], "無法開機")
             self.assertEqual(mock_print.call_args_list[6][0][1], "2026-12-02")
 
+    def test_edit_customer_real_update_name(self):
+        conn = Mock()
+        cursor = Mock()
+        cursor.fetchone.return_value = (100, "王小明")
+
+        with patch("customers.get_customer_id", return_value=100):
+            with patch("builtins.input", side_effect=["1", "王小蛋", "5"]):
+                customers.edit_customer(conn, cursor)
+
+        last_sql, last_params = cursor.execute.call_args_list[-1][0]
+        self.assertIn("UPDATE Customers", last_sql)
+        self.assertIn("CustomerName = ?", last_sql)
+        self.assertEqual(last_params, ("王小蛋", 100))
+        conn.commit.assert_called_once()
+
 
 
 
