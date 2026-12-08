@@ -2,6 +2,73 @@ import unittest
 from models import CustomerRecord, RepairService, SoftwareFix, PartReplacement, RepairTicket
 
 
+class TestCustomerRecord(unittest.TestCase):
+    def setUp(self):
+        self.valid_data = {
+            "customerid": "1",
+            "name": "王大蛋",
+            "phone": "0912345678",
+            "computermodel": "ASUS VivoBook",
+            "problem": "無法開機",
+            "created_at": "2026-12-07 15:00:00",
+        }
+
+    def test_create_customer_record_success(self):
+        record = CustomerRecord(**self.valid_data)
+        self.assertEqual(record.customerid, "1")
+        self.assertEqual(record.name, "王大蛋")
+        self.assertEqual(record.phone, "0912345678")
+        self.assertEqual(record.computermodel, "ASUS VivoBook")
+        self.assertEqual(record.problem, "無法開機")
+        self.assertEqual(record.created_at, "2026-12-07 15:00:00")
+        self.assertTrue(record.has_computermodel)
+
+    def test_phone_allows_none_but_rejects_blank(self):
+        record = CustomerRecord(
+            customerid="2",
+            name="周麻糬",
+            phone=None,
+            computermodel="Acer Aspire",
+            problem="螢幕閃爍",
+            created_at="2026-12-07 15:05:00",
+        )
+        self.assertIsNone(record.phone)
+        with self.assertRaises(ValueError):
+            record.phone = "   "
+
+    def test_invalid_required_fields_raise_value_error(self):
+        invalid_values = [None, "", "   "]
+        required_fields = ["name", "computermodel", "problem"]
+
+        for field in required_fields:
+            for bad_val in invalid_values:
+                data = {
+                    "customerid": "3",
+                    "name": "廖小妹",
+                    "phone": "0911111111",
+                    "computermodel": "HP Pavilion",
+                    "problem": "無法充電",
+                    "created_at": "2026-12-07",
+                }
+                data[field] = bad_val
+                with self.subTest(field=field, bad_val=bad_val):
+                    with self.assertRaises(ValueError):
+                        CustomerRecord(**data)
+
+    def test_update_fields_and_readonly_customerid(self):
+        record = CustomerRecord(**self.valid_data)
+        record.name = "周麻糬"
+        record.problem = "更換風扇"
+        self.assertEqual(record.name, "周麻糬")
+        self.assertEqual(record.problem, "更換風扇")
+
+        with self.assertRaises(ValueError):
+            record.name = "   "
+
+        with self.assertRaises(AttributeError):
+            record.customerid = "999"
+
+
 class TestRepairModels(unittest.TestCase):
     def test_repair_service_is_abstract(self):
         with self.assertRaises(TypeError):
