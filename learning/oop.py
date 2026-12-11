@@ -236,6 +236,7 @@ ram = RAM("金士頓 DDR5", 4000, "32GB", "6000MHz")
 ram.show_info()
 
 
+
 #多層繼承(A>B>C)
 
 print("\n=====多層繼承=====")
@@ -333,6 +334,7 @@ DesktopPC1.show_info()
 
 
 
+
 # 5. 資料轉換函式
 
 def row_to_record(row):
@@ -374,6 +376,15 @@ if __name__ == "__main__":
 
     laptop1 = Laptop("Lenovo", "i7", "64GB", "65Wh")
     laptop1.show_info()
+#cpu test
+
+    pc3 = CPU("Intel i7", 8000,"12core", "20thread")
+    pc4 = CPU("Intel i7", 8000,"12core", "20thread")
+
+    pc3.item_price = 7500
+
+    print("王先生的cpu價格是:", pc3.item_price)
+    print("周小姐的cpu價格是:", pc4.item_price)
 
 
 # B. 建立顧客測試資料
